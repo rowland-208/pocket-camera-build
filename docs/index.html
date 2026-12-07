@@ -24,7 +24,7 @@
     <section class="hero container" id="top" aria-labelledby="title">
       <div class="hero-copy">
         <h1 id="title">Pocket camera build</h1>
-        <p class="dek">I built a small camera with a XIAO ESP32-S3 Sense. It has one button and two wood faces.</p>
+        <p class="dek">A small camera built around a XIAO ESP32-S3 Sense, with a single shutter button and two wood faces.</p>
         <div class="hero-links">
           <a class="button" href="#story">Read the build</a>
           <a class="text-link" href="#source">Get the firmware</a>
@@ -54,9 +54,9 @@
       <div class="story">
         <section id="first-frame">
           <h2>Get a JPEG over USB</h2>
-          <p>I started this as a Christmas gift for someone who likes the Fuji X100. I had a XIAO board and a USB cable. I didn’t have a microSD card yet. The first firmware saved one JPEG to onboard flash. I could retrieve it over USB.</p>
-          <p>The <a href="#source">source bundle</a> has the sketch and flashing instructions. Use a USB data cable. Enable OPI PSRAM. Send <code>?</code> to check the board. Send <code>f</code> to take a full-resolution Fast shot. Send <code>g</code> to retrieve it. The board reported an <strong>OV3660</strong> sensor. I had assumed it was an OV2640.</p>
-          <p>The first pictures had a green tint and low contrast. I reduced the green and increased the contrast. I raised the resolution to <strong>1600 × 1200</strong>. I tried more sharpening but preferred a lower setting. I added a little warmth. This became my reference image.</p>
+          <p>The camera started as a Christmas gift for someone who likes the Fuji X100. A XIAO board and a USB cable were enough to get going. With no microSD card handy, the first sketch saved one JPEG to onboard flash for me to retrieve over USB.</p>
+          <p>The <a href="#source">source bundle</a> has the sketch and flashing instructions. Use a USB data cable with OPI PSRAM enabled in the board settings. Over serial, <code>?</code> checks the board, <code>f</code> takes a full-resolution Fast shot, and <code>g</code> retrieves it. The board reported an <strong>OV3660</strong> sensor. So much for my guess that it was an OV2640.</p>
+          <p>The early pictures had a green tint and low contrast. Reducing the green and adding contrast helped, as did moving up to <strong>1600 × 1200</strong>. Extra sharpening made the edges look odd. A lighter touch and a little warmth gave me a picture I could use as a reference.</p>
           <figure class="build-photo">
             <img src="./assets/workshop-portrait.webp" width="1200" height="900" alt="Workshop portrait of a man in glasses and a yellow sweater leaning over a worktable" loading="lazy">
             <figcaption>A workshop shot from the camera. The original is 1600 × 1200.</figcaption>
@@ -65,12 +65,12 @@
 
         <section id="fast-jpeg">
           <h2>Image processing and storage</h2>
-          <p>The first firmware decoded the JPEG and adjusted the color, tone, and sharpening. It then encoded a new JPEG. Processing alone took <strong>4.25 seconds</strong>. I moved the adjustments to the sensor. The first attempt made the pictures too yellow. I restored automatic white balance. I then tuned the color matrix, gamma, and sharpening. The resulting JPEG was close to my reference.</p>
+          <p>The first version decoded the JPEG, adjusted the picture, and encoded it again. At full resolution, processing alone took <strong>4.25 seconds</strong>. Moving the work to the sensor sped things up, though the first attempt turned the room yellow. With automatic white balance back on, a few changes to the color matrix, gamma, and sharpening brought the JPEG close to the reference.</p>
           <figure class="detail-figure">
             <img src="./assets/fast-detail.webp" width="1920" height="205" alt="Three camera detail crops showing the workshop ceiling and exit signs" loading="lazy">
             <figcaption>Detail crops from tuning the sensor’s Fast profile.</figcaption>
           </figure>
-          <p>Most of the onboard write time went to erasing flash. I moved the latest JPEG to PSRAM for USB retrieval and previews. The camera writes permanent copies to microSD. SdFat supported my exFAT card. At 20 MHz, the card write took about half as long as it did at 4 MHz. The firmware retries at 4 MHz if the card fails to mount.</p>
+          <p>Timing the save separately showed that most of the delay came from erasing onboard flash. The latest JPEG now stays in PSRAM for USB retrieval and previews. Permanent copies go to microSD. SdFat let me keep using my exFAT card, and at 20 MHz the card write took about half as long as at 4 MHz. The firmware still tries 4 MHz if the card fails to mount.</p>
           <dl class="benchmarks">
             <div><dt>Software image processing alone</dt><dd>4.25 <span>s</span></dd></div>
             <div><dt>Shutter to microSD with Fast already loaded</dt><dd>284–304 <span>ms</span></dd></div>
@@ -80,25 +80,25 @@
 
         <section id="shutter">
           <h2>Button and battery wiring</h2>
-          <p>I found a normally open switch in my spare parts. I wired it between <strong>D1 (GPIO2)</strong> and <strong>GND</strong>. I connected the battery to <code>BAT+</code> and <code>BAT−</code>. Check the wire routing before you size the case.</p>
+          <p>A normally open switch from the parts bin serves as the shutter. It goes between <strong>D1 (GPIO2)</strong> and <strong>GND</strong>, and the battery connects to <code>BAT+</code> and <code>BAT−</code>. Leave room for the wires when you size the case. They take up more space once you have to bend them.</p>
           <figure class="build-photo bench-photo">
             <img src="./assets/wired-prototype.webp" width="900" height="1200" alt="Small camera board, silver battery, and red shutter switch wired together on a cutting mat" loading="lazy">
             <figcaption>The battery and red shutter wired up for bench testing.</figcaption>
           </figure>
-          <p>A short press takes a picture. The camera goes to sleep after about a minute of inactivity. It puts the sensor in standby and closes the card session. The Sense board still supplies 3.3 V to the card. I tested the board on battery power. I haven’t measured standby current or battery life. Use a microSD card to keep photos through sleep or power loss.</p>
+          <p>A short press takes a picture, and the camera sleeps after about a minute of inactivity. Before sleep, the firmware puts the sensor in standby and closes the card session. The Sense board still supplies 3.3 V to the card. The board ran on battery power in the bench test, but how long it lasts is still an open question. Use a microSD card to keep photos through sleep or power loss.</p>
         </section>
 
         <section id="film">
           <h2>Wi-Fi and film presets</h2>
-          <p>Hold the shutter for two seconds to start Wi-Fi. Join <strong>Keychain Camera</strong> with the password <code>keychain camera configurator</code>. Open <code>http://192.168.4.1</code> in a browser. The countdown starts at five minutes. Hold the shutter for two seconds to reset it. The photo page groups JPEGs into rolls of 36. Open a roll to see the photos. Click <strong>Develop</strong> to download them as a ZIP.</p>
-          <p>I based the presets on 12 stocks in the <a href="https://www.culturedkiwi.com/best-35mm-film/">Cultured Kiwi comparison</a>. I photographed the same room with each setting. Portra and Lomography made the ceiling lights too pink. I softened the highlights in Velvia. I adjusted the contrast to make HP5 and APX easier to tell apart. The sensor applies the settings before it writes the JPEG. The presets leave out grain.</p>
-          <p>Tap a film roll to take a preview. The camera saves that look for the shutter. <strong>Default</strong> restores the original Fast look. <strong>Advanced options</strong> contains the sliders, tone curve, and six custom preset slots.</p>
+          <p>A two-second shutter hold starts Wi-Fi. Join <strong>Keychain Camera</strong> with the password <code>keychain camera configurator</code>, then open <code>http://192.168.4.1</code> in a browser. The page shows how much of the five-minute session is left. Another long press resets the timer. Photos are grouped into rolls of 36, and <strong>Develop</strong> downloads a roll as a ZIP.</p>
+          <p>For the film looks, I picked 12 stocks from the <a href="https://www.culturedkiwi.com/best-35mm-film/">Cultured Kiwi comparison</a> and photographed the same room with each preset. Under those ceiling lights, Portra and Lomography came out too pink. Velvia needed softer highlights, and a change in contrast helped set HP5 apart from APX. The sensor applies these adjustments before making the JPEG. Grain is left out.</p>
+          <p>Picking a roll takes a preview and saves the look for the shutter. <strong>Default</strong> restores the original Fast look. Under <strong>Advanced options</strong> you’ll find the sliders, tone curve, and six slots for your own presets.</p>
         </section>
 
         <section id="shell">
           <h2>Enclosure</h2>
-          <p>I started with a finger-jointed box drawing. I redrew it in Onshape after checking the camera stack and wiring. The body is <strong>85 × 52 × 25 mm</strong>. The chassis and lens bezel are printed. The two flat faces are <strong>3.175 mm</strong> wood. A USB-C extension puts the charging port on the side. This leaves room to center the lens. I removed the keyring lug.</p>
-          <p>The first finder was two holes in the box. I tried a separate tunnel and then attached it to the chassis with a hex web. The current model has a solid corner with the tunnel cut through it. The slicer sets the infill. Four M2 screws pass through the case. Washers and nuts hold the faces on.</p>
+          <p>The case began as a finger-jointed box drawing. After laying out the camera stack and wires, I redrew it in Onshape at <strong>85 × 52 × 25 mm</strong>. The chassis and bezel are printed, and the two flat faces are cut from <strong>3.175 mm</strong> wood. A USB-C extension moved the charging port to the side and gave me room to center the lens. The keyring lug came off in a later revision.</p>
+          <p>The finder started as a hole in each panel. A separate tunnel came next, followed by one joined to the chassis with a hex web. In the current model, the tunnel is cut through a solid corner, and the slicer handles the infill. Four M2 screws pass through the case. Washers and nuts keep the faces in place and make them easy to remove.</p>
           <div class="photo-pair">
             <figure class="build-photo">
               <img src="./assets/enclosure-front.webp" width="900" height="1200" alt="Front of the prototype held in one hand, showing the wood face, dark wrap, finder opening, and red shutter" loading="lazy">
@@ -109,7 +109,7 @@
               <figcaption>The removable rear face and the other end of the finder.</figcaption>
             </figure>
           </div>
-          <p>I’ve made a wood-faced prototype. I still need to check the fit of the hardware. On a test print, check the shutter travel and plug clearance. Take a picture to check for dark corners around the bezel.</p>
+          <p>The wood-faced prototype is built. On the next fit check, I’ll see whether the shutter returns freely and the charging plug seats all the way. A test photo will show whether the bezel shades the corners.</p>
         </section>
       </div>
     </article>
