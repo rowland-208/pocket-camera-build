@@ -25,7 +25,7 @@
       <div class="hero-copy">
         <p class="eyebrow">A camera built as a Christmas gift</p>
         <h1 id="title">One button,<br>twelve film looks.</h1>
-        <p class="dek">A little digital camera for someone who loves the Fuji X100. It started with a green-tinted JPEG over USB and grew into a pocket camera with film presets, a browser darkroom, and an enclosure ready for a fit print.</p>
+        <p class="dek">A little digital camera for someone who loves the Fuji X100. It started with a green-tinted JPEG over USB and grew into a pocket camera with film presets, a browser darkroom, and a wood-faced enclosure I could finally hold.</p>
         <div class="hero-links">
           <a class="button" href="#story">Read the build</a>
           <a class="text-link" href="#source">Get the firmware</a>
@@ -59,6 +59,10 @@
           <p>The starting point was a Christmas gift for a photographer who loves the Fuji X100. I wanted the part of a camera you can learn by feel. A tap should wake it and take a picture. All the settings and sorting could happen later, from a phone.</p>
           <p>At first I didn’t even have a microSD card. Getting one JPEG out of the XIAO over USB was enough to start. The early firmware kept a single photo in onboard flash, which meant I could change one setting, take another shot, and compare it with the last one. The first frames were green and flat. Pulling back the green, adding contrast, and trying a larger frame did more for the picture than pushing the sharpening. At <strong>1600 × 1200</strong>, the detail finally looked usable. A little warmth and less sharpening became the reference look.</p>
           <p>I initially thought the module was an OV2640. The sensor ID reported by the camera settled it. This board has an <strong>OV3660</strong>, and that became important once I started looking for speed.</p>
+          <figure class="build-photo">
+            <img src="./assets/workshop-portrait.webp" width="1200" height="900" alt="Workshop portrait of a man in glasses and a yellow sweater leaning over a worktable" loading="lazy">
+            <figcaption>A full-frame workshop portrait from the build. The original JPEG is 1600 × 1200.</figcaption>
+          </figure>
         </section>
 
         <section id="fast-jpeg">
@@ -82,6 +86,10 @@
           <p class="eyebrow">Controls</p>
           <h2>A shutter first, a settings button second.</h2>
           <p>I pulled a normally open switch from a spare-parts bin and wired it between <strong>D1 (GPIO2) and GND</strong>. A short press takes a shot. About a minute of inactivity puts the camera to sleep. Hold the same switch for two seconds and it starts its own Wi-Fi network. The battery is wired to <code>BAT+</code> and <code>BAT−</code>.</p>
+          <figure class="build-photo bench-photo">
+            <img src="./assets/wired-prototype.webp" width="900" height="1200" alt="Small camera board, silver battery, and red shutter switch wired together on a cutting mat" loading="lazy">
+            <figcaption>The wired prototype on the bench, with the battery and red shutter switch still outside the case.</figcaption>
+          </figure>
           <p>I wanted the camera to go back to being a camera after a settings session. Wi-Fi therefore gets five minutes, with a countdown in the browser. Another two-second hold resets the timer. The photo page groups the numbered JPEGs into 36-shot rolls. Open one for a contact sheet, tap <strong>Develop</strong> for a ZIP, or delete the roll after confirming. Settings and photo access stay on the camera’s local network.</p>
           <p>Sleep work included putting the sensor in standby and closing the card session. The card still has power from the Sense expansion board’s 3.3 V rail. The battery powered the board on the bench, but standby current and finished battery life are still unmeasured.</p>
         </section>
@@ -98,7 +106,18 @@
           <h2>From a flat box to something that feels like a camera.</h2>
           <p>I began with a flat finger-jointed box template. It helped place the lens and finder, but the wired camera stack needed more depth. I moved the design into Onshape as an editable FeatureScript model. The current design has an <strong>85 × 52 × 25 mm</strong> body, a printed chassis, a separate lens bezel, and two flat <strong>3.175 mm</strong> wood faces. The lens moved toward the center once the USB-C extension freed it from the sidewall. The keyring lug went away as the camera took on a pocket-camera shape.</p>
           <p>The first finder was just two holes in the box. I tried a separate tunnel, then joined it to the chassis with a hex web. The last revision makes that corner solid and cuts the sight tunnel through it, leaving internal infill to the slicer. The faces bolt straight through the body. I replaced the chassis pilot holes with clearance holes so exposed M2 screws, washers, and nuts can hold it together and still come apart for service.</p>
-          <p>The final look I’m aiming for is a band of visible wood, dark leather below it, and a satin-silver bezel. For now the enclosure is a CAD prototype. The next milestone is a full fit print with the actual battery, switch, and USB extension installed. Once the shutter travels freely, the charging plug seats, and the lens stays clear at the corners of the image, I’ll cut the wood.</p>
+          <p>It felt different as soon as I could hold the prototype. The finder openings, little red shutter, and wood faces gave the camera a shape I could judge by feel. The back is a flat panel, which keeps the fasteners accessible when I need to get inside.</p>
+          <div class="photo-pair">
+            <figure class="build-photo">
+              <img src="./assets/enclosure-front.webp" width="900" height="1200" alt="Front of the prototype held in one hand, showing the wood face, dark wrap, finder opening, and red shutter" loading="lazy">
+              <figcaption>Front of the wood-faced prototype, with the lens and finder both visible.</figcaption>
+            </figure>
+            <figure class="build-photo">
+              <img src="./assets/enclosure-rear.webp" width="900" height="1200" alt="Back of the prototype showing the flat wood panel and rectangular finder opening" loading="lazy">
+              <figcaption>Rear panel and the other end of the finder tunnel.</figcaption>
+            </figure>
+          </div>
+          <p>The finish I’m aiming for is visible wood, dark leather, and a satin-silver bezel. Before calling the fit done, I still want to check shutter travel, plug seating, and whether the lens opening darkens the corners of the image.</p>
         </section>
       </div>
     </article>
