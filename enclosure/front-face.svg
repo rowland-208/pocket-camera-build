@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="85mm" height="52mm" viewBox="0 0 85 52">
+  <title>Keychain camera front face, viewed from outside</title>
+  <g fill="none" stroke="#000000" stroke-width="0.1">
+    <rect id="finder" x="10.5" y="6" width="19" height="8"/>
+    <circle id="lens" cx="42.5" cy="29.12" r="3.5"/>
+    <circle id="screw-1" cx="5.5" cy="5.5" r="1.1"/>
+    <circle id="screw-2" cx="79.5" cy="5.5" r="1.1"/>
+    <circle id="screw-3" cx="5.5" cy="46.5" r="1.1"/>
+    <circle id="screw-4" cx="79.5" cy="46.5" r="1.1"/>
+    <rect id="perimeter" x="0" y="0" width="85" height="52"/>
+  </g>
+</svg>
