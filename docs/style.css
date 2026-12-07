@@ -94,3 +94,9 @@ figcaption { margin-top: .55rem; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(.7rem, 2vw, 1.3rem);
 }
+
+.hero-figure img {
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  object-position: center 62%;
+}
